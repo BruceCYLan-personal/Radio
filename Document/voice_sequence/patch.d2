@@ -1,0 +1,20 @@
+shape: sequence_diagram
+S: "發話端 N1"
+T: "Trunking Server"
+R: "接收端 N2（A、B）"
+B: "接收端 N3（B）"
+
+scene: "派接與多群組去重 · A、B 已派接，END 去重暫定" {
+  S -> T: "ANNOUNCE  id=0  target=A"
+  T -> S: "ANNOUNCE  id=101"
+  T -> R: "ANNOUNCE  id=101  target=A"
+  T -> R: "ANNOUNCE  id=101  target=B"
+  T -> B: "ANNOUNCE  id=101  target=B"
+  S -> T: "AUDIO  id=101  seq=0"
+  T -> R: "AUDIO  seq=0（只送一份）"
+  T -> B: "AUDIO  seq=0"
+  S -> T: "END  id=101"
+  T -> R: "END  id=101"
+  T -> B: "END  id=101"
+}
+

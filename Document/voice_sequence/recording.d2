@@ -1,0 +1,13 @@
+shape: sequence_diagram
+T: "Trunking Server"
+R: "接收端 N2（A、B）"
+
+scene: "錄音與延遲宣告 · Stream ID 101" {
+  T -> R: "ANNOUNCE  id=101  target=A"
+  T -> R: "AUDIO  seq=0（開始錄音）"
+  T -> R: "AUDIO  seq=1"
+  T -> R: "ANNOUNCE  id=101  target=B（關聯已保存音訊）"
+  T -> R: "AUDIO  seq=2（繼續錄音）"
+  T -> R: "END  id=101"
+}
+

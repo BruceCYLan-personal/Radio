@@ -1,0 +1,9 @@
+shape: sequence_diagram
+S: "發話端 N1"
+T: "Trunking Server"
+
+scene: "申請遭拒 · 發話權已占用" {
+  S -> T: "ANNOUNCE  id=0  target=A"
+  T -> S: "ANNOUNCE  id=0（拒絕，不發送 AUDIO）"
+}
+

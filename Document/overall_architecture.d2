@@ -1,0 +1,131 @@
+# Radio 整體架構範例，假設採用 PTT 群組對講
+# 左側為識別碼，右側為顯示名稱。修改顯示名稱即可保留連線。
+direction: down
+vars.d2-config.layout-engine: elk
+
+classes: {
+  row: {style.fill: transparent; style.stroke: transparent; grid-rows: 1; grid-gap: 0}
+  voice: {
+    style.stroke: "#14796F"
+    style.font-color: "#11665E"
+  }
+  data: {
+    style.stroke: "#336CB0"
+    style.font-color: "#24548D"
+    target-arrowhead.shape: none
+  }
+  role: {
+    grid-columns: 2
+    grid-rows: 2
+    grid-gap: 20
+    label.near: top-center
+  }
+  component: {
+    icon.near: top-center
+    label.near: bottom-center
+    width: 200
+    height: 120
+  }
+  client: {
+    style.fill: "#E4F7EB"
+    style.stroke: "#239958"
+    style.font-color: "#125332"
+  }
+  server: {
+    style.fill: "#E5F1FF"
+    style.stroke: "#3378B8"
+    style.font-color: "#173E68"
+  }
+  inactive: {
+    style.fill: "#F1F1F1"
+    style.stroke: "#888888"
+    style.font-color: "#494949"
+  }
+}
+
+grid-columns: 1
+vertical-gap: 460
+
+roles: "" {
+  class: row
+  grid-columns: 3
+  horizontal-gap: 90
+  external: "External Device" {
+    width: 460
+    class: role
+
+    radio: "Analog Radio Device" {
+      class: [component; inactive]
+      icon: ./icons/radio.svg
+    }
+  }
+
+  dispatcher: "Dispatcher"{
+    class: role
+    android: "Android Application" {
+      class: [component; client]
+      icon: ./icons/android.svg
+    }
+
+    web: "Web Application" {
+      icon: ./icons/web.svg
+      class: [component; client]
+    }
+
+    ios: "iOS Application" {
+      class: [component; inactive]
+      icon: ./icons/ios.svg
+    }
+  }
+
+  client: "Client"{
+    class: role
+    android: "Android Application" {
+      class: [component; client]
+      icon: ./icons/android.svg
+    }
+
+    web: "Web Application" {
+      icon: ./icons/web.svg
+      class: [component; client]
+    }
+
+    ios: "iOS Application" {
+      class: [component; inactive]
+      icon: ./icons/ios.svg
+    }
+  }
+}
+
+servers: "" {
+  class: row
+  grid-columns: 5
+  marginLeft: "" {width: 495; height: 1; style.opacity: 0}
+  trunk: "Trunking Server" {
+    class: [component; server]
+    icon: ./icons/server.svg
+  }
+  gap: "" {width: 350; height: 1; style.opacity: 0}
+  portal: "Portal Server" {
+    class: [component; server]
+    icon: ./icons/server.svg
+  }
+  marginRight: "" {width: 495; height: 1; style.opacity: 0}
+}
+
+roles.external <-> servers.trunk: Voice {class: voice}
+roles.client <-> servers.trunk: Voice {class: voice}
+roles.client <-> servers.portal: static data {class: data}
+roles.dispatcher <-> servers.portal: configure {style.stroke: "#9050AB"; style.font-color: "#73378F"}
+servers.portal -> servers.trunk: sync
+
+# android <-> trunk: Voice {class: voice}
+# web <-> trunk: Voice {class: voice}
+# ios <-> trunk: Voice {class: voice}
+# radio <-> trunk: Voice {class: voice}
+# android <-> portal: static data {class: data}
+# ios <-> portal: static data {class: data}
+# web <-> portal: configure {
+#   style.stroke: "#9050AB"
+#   style.font-color: "#73378F"
+# }

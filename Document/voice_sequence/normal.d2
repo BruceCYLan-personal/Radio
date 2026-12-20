@@ -1,0 +1,17 @@
+shape: sequence_diagram
+S: "發話端 N1"
+T: "Trunking Server"
+R: "接收端 N2"
+
+scene: "一般通話 · Stream ID 101" {
+  S -> T: "ANNOUNCE  id=0  target=A"
+  T -> S: "ANNOUNCE  id=101（授權）"
+  T -> R: "ANNOUNCE  id=101  target=A"
+  S -> T: "AUDIO  id=101  seq=0"
+  T -> R: "AUDIO  id=101  seq=0"
+  S -> T: "ANNOUNCE  id=101（週期宣告）"
+  T -> R: "ANNOUNCE  id=101  target=A"
+  S -> T: "END  id=101"
+  T -> R: "END  id=101"
+}
+

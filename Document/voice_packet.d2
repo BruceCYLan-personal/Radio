@@ -1,0 +1,67 @@
+# 候選欄位型別與長度，見 voice_protocol.md
+direction: right
+vars.d2-config.layout-engine: elk
+classes: {
+  packet: {
+    shape: sql_table
+    style.fill: "#E5F1FF"
+    style.stroke: "#3378B8"
+  }
+  shared: {
+    shape: sql_table
+    style.fill: "#E4F7EB"
+    style.stroke: "#239958"
+  }
+}
+
+announce: AnnouncePacket {
+  class: packet
+  header: CommonHeader
+  requestId: uint32
+  source: Address
+  target: Address
+  codecType: CodecType
+}
+audio: AudioPacket {
+  class: packet
+  header: CommonHeader
+  sequence: uint16
+  timestamp: uint32
+  payload: bytes
+}
+finish: EndPacket {
+  class: packet
+  header: CommonHeader
+  lastSequence: uint16
+}
+header: CommonHeader {
+  class: shared
+  version: uint8
+  packetType: PacketType
+  streamId: uint32
+}
+address: Address {
+  class: shared
+  groupId: UUID
+  nodeId: UUID
+  radioId: uint32
+}
+kind: "<<Enum>> PacketType" {
+  class: shared
+  ANNOUNCE
+  AUDIO
+  END
+}
+codec: "<<Enum>> CodecType" {
+  class: shared
+  G711_ALAW
+}
+
+announce.header -> header
+audio.header -> header
+finish.header -> header
+header.packetType -> kind
+announce.source -> address
+announce.target -> address
+announce.codecType -> codec
+

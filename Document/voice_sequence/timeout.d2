@@ -1,0 +1,13 @@
+shape: sequence_diagram
+S: "發話端 N1"
+T: "Trunking Server"
+R: "接收端 N2"
+
+scene: "END 遺失與逾時 · Stream ID 101" {
+  S -> T: "AUDIO  id=101（刷新發話權逾時）"
+  T -> R: "AUDIO  id=101"
+  S -> S: "放開 PTT，送出的 END 在途中遺失"
+  T -> T: "無有效活動，逾時釋放發話權"
+  R -> R: "未收到 END，接收逾時後清理狀態"
+}
+

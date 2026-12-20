@@ -1,0 +1,14 @@
+shape: sequence_diagram
+S: "發話端 N1"
+T: "Trunking Server"
+L: "中途加入 N3"
+
+scene: "中途加入 · Stream ID 101" {
+  S -> T: "AUDIO  id=101  seq=24"
+  T -> L: "AUDIO  seq=24（尚無宣告，丟棄）"
+  S -> T: "ANNOUNCE  id=101"
+  T -> L: "ANNOUNCE  id=101（建立接收狀態）"
+  S -> T: "AUDIO  id=101  seq=25"
+  T -> L: "AUDIO  seq=25（可播放）"
+}
+

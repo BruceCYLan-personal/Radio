@@ -1,0 +1,83 @@
+# Radio 基礎資料結構 · 領域型別圖，非資料庫實體表
+direction: right
+vars.d2-config.layout-engine: elk
+
+classes: {
+  enum: {
+    shape: sql_table
+    style.fill: "#F4EDFF"
+    style.stroke: "#8052A1"
+  }
+  classification: {
+    style.stroke-dash: 4
+    style.stroke: "#8052A1"
+  }
+  inherits: {
+    style.stroke: "#336CB0"
+    target-arrowhead: {shape: triangle; style.filled: false}
+  }
+}
+
+node: "Node" {
+  shape: sql_table
+  _id: UUID
+  type: NodeType
+  info: NodeInfo
+}
+
+node_info: "NodeInfo" {
+  shape: sql_table
+  number: string
+  name: string
+}
+
+node_type: "<<Enum>> NodeType" {
+  class: enum
+  ENDPOINT
+  GROUP
+}
+
+endpoint: "Endpoint" {
+  shape: sql_table
+  endpointType: EndpointType
+}
+
+endpoint_type: "<<Enum>> EndpointType" {
+  class: enum
+  DIGITAL = 0
+  ANALOG = 1
+}
+
+group: "Group" {
+  shape: sql_table
+  groupType: GroupType
+  members: List<NodeRef>
+}
+
+group_type: "<<Enum>> GroupType" {
+  class: enum
+  STATIC
+  DYNAMIC
+}
+
+node_ref: "NodeRef" {
+  shape: sql_table
+  _id: UUID
+}
+
+dynamic_group: "DynamicGroup" {
+  shape: sql_table
+  memberType: NodeType
+}
+
+endpoint -> node: {class: inherits}
+group -> node: {class: inherits}
+dynamic_group -> group: {class: inherits}
+
+node.type -> node_type: {class: classification}
+node.info -> node_info
+endpoint.endpointType -> endpoint_type: {class: classification}
+group.groupType -> group_type: {class: classification}
+group.members -> node_ref: {style.stroke-width: 3; style.stroke: "#14796F"}
+node_ref._id -> node._id: {style.stroke: "#64748B"}
+dynamic_group.memberType -> node_type: {class: classification}
